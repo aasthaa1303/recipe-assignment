@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Recipe Assignment</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #fdfdfd; color: #333; }
+
+    header { 
+      background: #ff6347; 
+      color: white; 
+      padding: 20px; 
+      text-align: center; 
+      position: sticky; 
+      top: 0; 
+      z-index: 1000; 
+    }
+    header h1 { margin: 0; font-size: 2rem; }
+    nav a { color: white; margin: 0 10px; text-decoration: none; font-weight: bold; }
+    nav a:hover { text-decoration: underline; }
+
+    main { padding: 20px; }
+    .grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); 
+      gap: 20px; 
+    }
+
+    .card { 
+      border: 1px solid #ddd; 
+      border-radius: 10px; 
+      overflow: hidden; 
+      background: #fff; 
+      transition: transform .2s, box-shadow .3s; 
+    }
+    .card:hover { 
+      transform: translateY(-5px); 
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1); 
+    }
+    .card img { 
+      width: 100%; 
+      height: 160px; 
+      object-fit: cover; 
+    }
+    .card-body { padding: 15px; }
+    .card-body h3 { margin: 0 0 10px; font-size: 1.3em; color: #222; }
+    .metadata { font-size: 0.9em; color: #666; margin-bottom: 10px; }
+    .card-body p { margin: 0 0 10px; color: #444; font-size: 0.95em; }
+    .card-body button { 
+      background: #ff6347; 
+      color: #fff; 
+      border: none; 
+      padding: 10px 15px; 
+      border-radius: 5px; 
+      cursor: pointer; 
+      font-size: 0.95em; 
+    }
+    .card-body button:hover { background: #e5533d; }
+
+    footer { 
+      background: #333; 
+      color: white; 
+      text-align: center; 
+      padding: 20px; 
+      margin-top: 30px; 
+    }
+    footer a { color: #ff6347; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Recipe Collection</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Categories</a>
+      <a href="#">Favorites</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="grid" id="recipeGrid"></div>
+  </main>
+
+  <footer>
+    <p>© 2025 Recipe Assignment | <a href="#">About</a> | <a href="#">Privacy</a> | <a href="#">Contact</a></p>
+  </footer>
+
+  <script>
+    fetch('https://dummyjson.com/recipes?limit=110&skip=0')
+      .then(res => res.json())
+      .then(data => {
+        const grid = document.getElementById('recipeGrid');
+        data.recipes.forEach(r => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = `
+            <img src="${r.image}" alt="${r.name}">
+            <div class="card-body">
+              <h3>${r.name}</h3>
+              <p class="metadata">⏱ ${r.prepTimeMinutes}m prep • ${r.cookTimeMinutes}m cook • Serves ${r.servings} • ${r.difficulty}</p>
+              <p>⭐ ${r.rating} (${r.reviewCount} reviews)</p>
+              <p><strong>Cuisine:</strong> ${r.cuisine}</p>
+              <button onclick="alert('Recipe: ${r.name}\\n\\nIngredients: ${r.ingredients.slice(0,5).join(', ')}...')">
+                View Recipe
+              </button>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      })
+      .catch(err => console.error('Error loading recipes:', err));
+  </script>
+
+</body>
+</html>
